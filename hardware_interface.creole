@@ -3,7 +3,7 @@
 This page walks you through the steps to set up a new robot to work with the controller manager. When you make your robot support one or more of the standard interfaces, you will be able to take advantage of a large library of controllers that work on the standard interfaces. 
 
 
-=== Defining a hardware interface ===
+=== Using an existing interface ===
 Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should profide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
 {{{
 class MyRobotHW : public Jpublic JointCommandPositionInterface
@@ -85,78 +85,32 @@ main()
 }
 }}}
 
+{{hw_interface_2.png| Hardware Interface Example}}
 
-Suppose we have a robot with 2 joints: A & B. Joint A is position controlled, and Joint B is Velocity controlled.
+As the image above suggests, you're of course not limited to inheriting from only one single interface. Your robot can provide as many interfaces as you like. Your robot could for example provide both the `JointCommandPositionInterface` and the `JointCommandVelocityInterface`, and many more. 
+
+
+
+=== Robot-specific interfaces ===
+The standard interfaces are pretty awesome if you don't want to write a whole new set of controllers for your robot, and you want to take advantage of the libraries of existing controllers.  But what if your robot has some features that are not supported by the standard interfaces? Does that mean you can't use the standard interfaces at all?  Guess what, turns out you can do both! You can use the standard interfaces (and re-use the standard controllers) for the features of your robot that are standard.  And at the same time you can expose your robot-specific features in a robot-specific interface. Take another look at the image above, and see how it shows a robot with both standard and robot-specific interfaces. 
+
+What does the code look like for such a situation? 
+
 {{{
-class MyRobotHW : public JointEffortCommandInterface, public JointCommandPositionInterface
+class MyRobotHW : public Jpublic JointCommandPositionInterface
 {
 public:
   RobotHW() { }
 
-  const std::vector<std::string> getJointNames()
-  {
-    std::vector<std::string> names;
-    names.push_back("A");
-    names.push_back("B");
-    return names;
-  }
+  // standard joint command position interface
+  ...
+  ...  (see code for the standard interface above)
+  ...
 
-  double& getPositionCommand(const std::string& name)
-  {
-    if (name == "A")
-      return joint_A_pos_command_;
-    else
-      throw Error(name + "is not a Position Joint");
-  }
-
-  double& getEffortCommand(const std::string& name)
-  {
-    if (name == "B")
-      return joint_B_pos_command_;
-    else
-      throw Error(name + "Is not a Velocity Joint");
-  }
-
-  double getPosition(const std::string& name)
-  {
-    if (name == "A")
-      return pos[0];
-    else if(name == "B")
-      return pos[1];
-    else
-      return Error(name + " is not known");
-  }
-
-double getVelocity(const std::string& name)
-  {
-    if (name == "A")
-      return vel[0];
-    else if(name == "B")
-      return vel[1];
-    else
-      return Error(name + " is not known");
-  }
-
-
-double getEffort(const std::string& name)
-  {
-    if (name == "A")
-      return eff[0];
-    else if(name == "B")
-      return eff[1];
-    else
-      return Error(name + " is not known");
-  }
-
-private:
-  double joint_A_pos_command_;
-  double joint_B_vel_command_;
-
-  double pos[2];
-  double vel[2];
-  double eff[2];
-}
+  // Custom interfaces
+  bool doSomethingCool();
+  void myRobotDoesThis(int something);
+};
 }}}
 
-
-{{hw_interface_2.png| Hardware Interface Example}}
+So the custom interfaces are nothing more than adding any number of function calls to your robot class.  These robot-specific functions will only be available to controllers that are specifically designed for your robot, but at the same time, your robot will still work with standard controllers using the standard interfaces of your robot. 
