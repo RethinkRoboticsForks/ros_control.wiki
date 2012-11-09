@@ -1,6 +1,9 @@
 == Stability ==
 This is a future project that hasn't really even been written yet
 
+== Writing a new Controller ==
+[[controller_interface|Controller Interface Package]]
+
 
 == Setting up a new robot ==
 
