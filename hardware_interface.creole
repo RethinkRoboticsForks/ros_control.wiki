@@ -3,6 +3,9 @@
 This page walks you through the steps to set up a new robot to work with the controller manager. When you make your robot support one or more of the standard interfaces, you will be able to take advantage of a large library of controllers that work on the standard interfaces. 
 
 
+{{hw_interface_2.png| Hardware Interface Example}}
+
+
 === Using an existing interface ===
 Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should profide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
 {{{
@@ -85,7 +88,6 @@ main()
 }
 }}}
 
-{{hw_interface_2.png| Hardware Interface Example}}
 
 As the image above suggests, you're of course not limited to inheriting from only one single interface. Your robot can provide as many interfaces as you like. Your robot could for example provide both the `JointCommandPositionInterface` and the `JointCommandVelocityInterface`, and many more. 
 
