@@ -5,3 +5,5 @@ This is a future project that hasn't really even been written yet
  * [[Writing a new Controller|controller_interface]]
  * [[Writing a new Robot|hardware_interface]]
 
+
+{{wiki/hw_interface_2.png| Hardware Interface Example}}
