@@ -93,7 +93,7 @@ As the image above suggests, you're of course not limited to inheriting from onl
 
 
 
-=== Robot-specific interfaces ===
+=== Creating a robot-specific interface ===
 The standard interfaces are pretty awesome if you don't want to write a whole new set of controllers for your robot, and you want to take advantage of the libraries of existing controllers.  But what if your robot has some features that are not supported by the standard interfaces? Does that mean you can't use the standard interfaces at all?  Guess what, turns out you can do both! You can use the standard interfaces (and re-use the standard controllers) for the features of your robot that are standard.  And at the same time you can expose your robot-specific features in a robot-specific interface. Take another look at the image above, and see how it shows a robot with both standard and robot-specific interfaces. 
 
 What does the code look like for such a situation? 
