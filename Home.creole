@@ -39,7 +39,7 @@ private:
 }
 }}}
 
-{{docs/hw_interface_2.png| Hardware Interface Example}}
+{{wiki/hw_interface_2.png| Hardware Interface Example}}
 
 
 == Setting up a new robot ==
