@@ -35,5 +35,3 @@ private:
   static const double setpoint_ = 3.00;
 }
 }}}
-
-{{hw_interface_2.png| Hardware Interface Example}}
