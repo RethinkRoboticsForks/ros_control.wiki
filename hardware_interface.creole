@@ -7,7 +7,7 @@ This page walks you through the steps to set up a new robot to work with the con
 
 
 === Using an existing interface ===
-Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should profide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
+Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should provide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
 {{{
 class MyRobotHW : public Jpublic JointCommandPositionInterface
 {
