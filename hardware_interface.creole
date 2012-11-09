@@ -42,7 +42,7 @@ public:
       return Error(name + " is not known");
   }
 
-double& getVelocity(const std::string& name)
+  double& getVelocity(const std::string& name)
   {
     if (name == "A")
       return vel[0];
@@ -53,7 +53,7 @@ double& getVelocity(const std::string& name)
   }
 
 
-double& getEffort(const std::string& name)
+  double& getEffort(const std::string& name)
   {
     if (name == "A")
       return eff[0];
