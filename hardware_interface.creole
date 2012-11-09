@@ -99,7 +99,7 @@ The standard interfaces are pretty awesome if you don't want to write a whole ne
 What does the code look like for such a situation? 
 
 {{{
-class MyRobotHW : public Jpublic JointCommandPositionInterface
+class MyRobotHW : public JointCommandPositionInterface
 {
 public:
   RobotHW() { }
