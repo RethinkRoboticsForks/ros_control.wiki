@@ -2,6 +2,6 @@
 This is a future project that hasn't really even been written yet
 
 == Links ==
- * [[Adding a new Controller|controller_interface]]
- * [[Adding a new Robot|hardware_interface]]
+ * [[Writing a new Controller|controller_interface]]
+ * [[Writing a new Robot|hardware_interface]]
 
