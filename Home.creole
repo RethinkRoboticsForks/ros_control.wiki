@@ -2,7 +2,6 @@
 This is a future project that hasn't really even been written yet
 
 == Links ==
- * [[controller_interface|Controller Interface Package]]
- * [[hardware_interface|Hardware Interface Package]]
-
+ * [[Controller Interface Package|controller_interface]]
+ * [[Hardware Interface Package|hardware_interface]]
 
