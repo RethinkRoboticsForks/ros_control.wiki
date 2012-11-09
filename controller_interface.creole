@@ -36,4 +36,4 @@ private:
 }
 }}}
 
-{{wiki/hw_interface_2.png| Hardware Interface Example}}
+{{hw_interface_2.png| Hardware Interface Example}}
