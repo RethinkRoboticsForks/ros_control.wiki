@@ -9,7 +9,7 @@ This page walks you through the steps to set up a new robot to work with the con
 === Using an existing interface ===
 Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should provide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
 {{{
-class MyRobotHW : public Jpublic JointCommandPositionInterface
+class MyRobotHW : public JointCommandPositionInterface
 {
 public:
   RobotHW() { }
@@ -22,7 +22,7 @@ public:
     return names;
   }
 
-  double& getPositionCommand(const std::string& name)
+  double* getPositionCommand(const std::string& name)
   {
     if (name == "A")
       return cmd[0];
@@ -32,7 +32,7 @@ public:
       throw Error(name + "is not a known");
   }
 
-  double& getPosition(const std::string& name)
+  double* getPosition(const std::string& name)
   {
     if (name == "A")
       return pos[0];
@@ -42,7 +42,7 @@ public:
       return Error(name + " is not known");
   }
 
-  double& getVelocity(const std::string& name)
+  double* getVelocity(const std::string& name)
   {
     if (name == "A")
       return vel[0];
@@ -53,7 +53,7 @@ public:
   }
 
 
-  double& getEffort(const std::string& name)
+  double* getEffort(const std::string& name)
   {
     if (name == "A")
       return eff[0];
