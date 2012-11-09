@@ -1,4 +1,5 @@
 == Switching hardware control modes ==
+
 If you need to switch control modes in hardware, e.g. if your robot has onboard control hardware on which you must first switch control mode from position_mode to torque_mode, you can do this using a custom controller. 
 
 At the level of the robot implementation, your robot would implement:
