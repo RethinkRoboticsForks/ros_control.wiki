@@ -1,5 +1,7 @@
 == Stability ==
-This is a future project that hasn't really even been written yet
+This actively under development, and is not even completely written yet.
+
+Compatibility: We are developing this library against **ROS Fuerte**
 
 == Links ==
  * [[Writing a new Controller|controller_interface]]
