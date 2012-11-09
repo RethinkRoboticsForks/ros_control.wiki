@@ -4,5 +4,5 @@ This is a future project that hasn't really even been written yet
 == Links ==
  * [[Writing a new Controller|controller_interface]]
  * [[Setting up a new Robot|hardware_interface]]
-
+ * [[Switching control modes in hardware|control_mode]]
 
