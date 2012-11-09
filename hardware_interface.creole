@@ -32,7 +32,7 @@ public:
       throw Error(name + "is not a known");
   }
 
-  double getPosition(const std::string& name)
+  double& getPosition(const std::string& name)
   {
     if (name == "A")
       return pos[0];
@@ -42,7 +42,7 @@ public:
       return Error(name + " is not known");
   }
 
-double getVelocity(const std::string& name)
+double& getVelocity(const std::string& name)
   {
     if (name == "A")
       return vel[0];
@@ -53,7 +53,7 @@ double getVelocity(const std::string& name)
   }
 
 
-double getEffort(const std::string& name)
+double& getEffort(const std::string& name)
   {
     if (name == "A")
       return eff[0];
