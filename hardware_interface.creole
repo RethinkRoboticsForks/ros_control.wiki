@@ -8,13 +8,17 @@ This page walks you through the steps to set up a new robot to work with the con
 
 === Using an existing interface ===
 Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should provide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
-{{{
-class MyRobotHW : public JointCommandPositionInterface
+```c++
+#include <hardware_interface/joint_command_interface.h>
+
+using hardware_interface::JointPositionCommandInterface;
+
+class MyRobotHW : public JointPositionCommandInterface
 {
 public:
-  RobotHW() { }
+  MyRobotHW() { }
 
-  const std::vector<std::string> getJointNames()
+  std::vector<std::string> getJointNames() const
   {
     std::vector<std::string> names;
     names.push_back("A");
@@ -25,42 +29,42 @@ public:
   double* getPositionCommand(const std::string& name)
   {
     if (name == "A")
-      return cmd[0];
+      return &cmd[0];
     else if(name == "B")
-      return cmd[1];
+      return &cmd[1];
     else
-      throw Error(name + "is not a known");
+      return NULL;
   }
 
-  double* getPosition(const std::string& name)
+  const double* getPosition(const std::string& name)
   {
     if (name == "A")
-      return pos[0];
+      return &pos[0];
     else if(name == "B")
-      return pos[1];
+      return &pos[1];
     else
-      return Error(name + " is not known");
+      return NULL;
   }
 
-  double* getVelocity(const std::string& name)
+  const double* getVelocity(const std::string& name)
   {
     if (name == "A")
-      return vel[0];
+      return &vel[0];
     else if(name == "B")
-      return vel[1];
+      return &vel[1];
     else
-      return Error(name + " is not known");
+      return NULL;
   }
 
 
-  double* getEffort(const std::string& name)
+  const double* getEffort(const std::string& name)
   {
     if (name == "A")
-      return eff[0];
+      return &eff[0];
     else if(name == "B")
-      return eff[1];
+      return &eff[1];
     else
-      return Error(name + " is not known");
+      return NULL;
   }
 
 private:
@@ -68,8 +72,8 @@ private:
   double pos[2];
   double vel[2];
   double eff[2];
-}
-}}}
+};
+```
 
 That's it! So how is this code actually controlling your robot? The functions above are designed to give the controller manager (and the controllers inside the controller manager) access to the joint state of your robot, and to the commands of your robot.  When the controller manager runs, the controllers will read from the pos, vel and eff variables in your robot, and the controller will write the desired command into the cmd variable. It's your job to make sure the pos, vel and eff variables always have the latest joint state available, and you also need to make sure that whatever is written into the cmd variable gets executed by the robot.  To do this, you could for example add a read() and a write() function to your robot class. In your main(), you'd then do something like this:
 {{{
