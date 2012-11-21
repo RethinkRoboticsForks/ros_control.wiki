@@ -11,9 +11,9 @@ Suppose we have a robot with 2 joints: A & B. Both joints are position controlle
 ```c++
 #include <hardware_interface/joint_command_interface.h>
 
-using hardware_interface::JointPositionCommandInterface;
+using hardware_interface::PositionJointInterface;
 
-class MyRobotHW : public JointPositionCommandInterface
+class MyRobotHW : public PositionJointInterface
 {
 public:
   MyRobotHW() { }
