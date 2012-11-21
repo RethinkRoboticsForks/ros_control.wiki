@@ -76,11 +76,11 @@ private:
 ```
 
 That's it! So how is this code actually controlling your robot? The functions above are designed to give the controller manager (and the controllers inside the controller manager) access to the joint state of your robot, and to the commands of your robot.  When the controller manager runs, the controllers will read from the pos, vel and eff variables in your robot, and the controller will write the desired command into the cmd variable. It's your job to make sure the pos, vel and eff variables always have the latest joint state available, and you also need to make sure that whatever is written into the cmd variable gets executed by the robot.  To do this, you could for example add a read() and a write() function to your robot class. In your main(), you'd then do something like this:
-{{{
+```c++
 main()
 {
   MyRobot robot;
-  ControllerManager cm;
+  ControllerManager cm(&robot);
 
   while (true)
   {
@@ -90,11 +90,9 @@ main()
      sleep();
   }
 }
-}}}
+```
 
-
-As the image above suggests, you're of course not limited to inheriting from only one single interface. Your robot can provide as many interfaces as you like. Your robot could for example provide both the `JointCommandPositionInterface` and the `JointCommandVelocityInterface`, and many more. 
-
+As the image above suggests, you're of course not limited to inheriting from only one single interface. Your robot can provide as many interfaces as you like. Your robot could for example provide both the 'PositionJointInterface' and the 'VelocityJointInterface', and many more. 
 
 
 === Creating a robot-specific interface ===
@@ -103,7 +101,7 @@ The standard interfaces are pretty awesome if you don't want to write a whole ne
 What does the code look like for such a situation? 
 
 {{{
-class MyRobotHW : public JointCommandPositionInterface
+class MyRobotHW : public PositionJointInterface
 {
 public:
   RobotHW() { }
