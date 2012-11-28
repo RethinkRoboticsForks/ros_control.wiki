@@ -12,10 +12,10 @@ Suppose we have a robot with 2 joints: A & B. Both joints are position controlle
 #include <hardware_interface/joint_command_interface.h>
 #include <hardware_interface/joint_state_interface.h>
 
-class MyRobotHW : public hardware_interface::RobotHW
+class MyRobot : public hardware_interface::RobotHW
 {
 public:
-  MyRobotHW() 
+  MyRobot() 
  { 
    // connect and register the joint state interface
    jnt_state_interface.registerJoint("A", &pos[0], &vel[0], &eff[0]);
@@ -48,7 +48,7 @@ main()
   while (true)
   {
      robot.read();
-     cm.update();
+     cm.update(robot.get_time());
      robot.write();
      sleep();
   }
@@ -64,20 +64,46 @@ The standard interfaces are pretty awesome if you don't want to write a whole ne
 What does the code look like for such a situation? 
 
 {{{
-class MyRobotHW : public PositionJointInterface
+class MyRobot : public hardware_interface::RobotHW
 {
 public:
-  RobotHW() { }
+  MyRobot() 
+  {
+    // register the joint state and position interfaces
+    ...
+    ... (see the code above)
+    ...
 
-  // standard joint command position interface
-  ...
-  ...  (see code for the standard interface above)
-  ...
+    // register some robot specific interfaces
+    registerInteface(&cool_interface);
+  }
 
-  // Custom interfaces
-  bool doSomethingCool();
-  void myRobotDoesThis(int something);
+  private:
+    MyCustomInterface cool_interface;
 };
 }}}
 
-So the custom interfaces are nothing more than adding any number of function calls to your robot class.  These robot-specific functions will only be available to controllers that are specifically designed for your robot, but at the same time, your robot will still work with standard controllers using the standard interfaces of your robot. 
+or... you can register the MyRobot class itself:
+
+{{{
+class MyRobot : public hardware_interface::RobotHW, public hardware_interface::HardwareInterface
+{
+public:
+  MyRobot() 
+  {
+    // register the joint state and position interfaces
+    ...
+    ... (see the code above)
+    ...
+
+    // register the MyRobot class itself to make the 'someCoolFunction' available
+    // the MyRobot class inherits from HardwareInterface to make this possible
+    registerInteface(this);
+  }
+
+  void someCoolFunction();
+ 
+};
+}}}
+
+So the custom interfaces could be nothing more than adding any number of function calls to your robot class, and registering the robot class itself.  These robot-specific functions will only be available to controllers that are specifically designed for your robot, but at the same time, your robot will still work with standard controllers using the standard interfaces of your robot. 
