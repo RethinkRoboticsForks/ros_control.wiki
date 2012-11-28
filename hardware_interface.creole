@@ -7,67 +7,30 @@ This page walks you through the steps to set up a new robot to work with the con
 
 
 === Using an existing interface ===
-Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should provide the standard `JointCommandPositionInterface`, so it can re-use all controllers that are already written to work with the `JointCommandPositionInterface`. The code would look like this:
+Suppose we have a robot with 2 joints: A & B. Both joints are position controlled. In this case, your robot should provide the standard `JointPositionInterface` and the `JointStateInterface`, so it can re-use all controllers that are already written to work with the `JointPositionInterface` and the `JointStateInterface`. The code would look like this:
 ```c++
 #include <hardware_interface/joint_command_interface.h>
+#include <hardware_interface/joint_state_interface.h>
 
-using hardware_interface::PositionJointInterface;
-
-class MyRobotHW : public PositionJointInterface
+class MyRobotHW : public hardware_interface::RobotHW
 {
 public:
-  MyRobotHW() { }
+  MyRobotHW() 
+ { 
+   // connect and register the joint state interface
+   jnt_state_interface.registerJoint("A", &pos[0], &vel[0], $eff[0]);
+   jnt_state_interface.registerJoint("B", &pos[1], &vel[1], $eff[1]);
+   registerInteface(jnt_state_interface);
 
-  std::vector<std::string> getJointNames() const
-  {
-    std::vector<std::string> names;
-    names.push_back("A");
-    names.push_back("B");
-    return names;
-  }
-
-  double* getPositionCommand(const std::string& name)
-  {
-    if (name == "A")
-      return &cmd[0];
-    else if(name == "B")
-      return &cmd[1];
-    else
-      return NULL;
-  }
-
-  const double* getPosition(const std::string& name)
-  {
-    if (name == "A")
-      return &pos[0];
-    else if(name == "B")
-      return &pos[1];
-    else
-      return NULL;
-  }
-
-  const double* getVelocity(const std::string& name)
-  {
-    if (name == "A")
-      return &vel[0];
-    else if(name == "B")
-      return &vel[1];
-    else
-      return NULL;
-  }
-
-
-  const double* getEffort(const std::string& name)
-  {
-    if (name == "A")
-      return &eff[0];
-    else if(name == "B")
-      return &eff[1];
-    else
-      return NULL;
+   // connect and register the joint position interface
+   jnt_pos_interface.registerJoint(jnt_state_interface.getJoint("A"), $cmd[0]);
+   jnt_pos_interface.registerJoint(jnt_state_interface.getJoint("B"), $cmd[1]);
+   registerInteface(jnt_pos_interface);
   }
 
 private:
+  JointStateInterface jnt_state_interface;
+  PositionJointInterface jnt_pos_interface;
   double cmd[2];
   double pos[2];
   double vel[2];
