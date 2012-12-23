@@ -3,7 +3,7 @@
 In this example, we're writing a new controller for the PR2 Robot, that tracks a commanded position. Since the PR2 Robot provides the `JointEffortInterface`, we'll make our controller use that interface. This means that our controller will be usable for all robots that provide the `JointEffortInterface`, not just for the PR2 Robot.
 
 {{{
-class PositionController : public ControllerBase<JointEffortCommandInterface>
+class PositionController : public Controller<JointEffortCommandInterface>
 {
 public:
   bool init(JointEffortCommandInterface* hw, ros::NodeHandle &n)
