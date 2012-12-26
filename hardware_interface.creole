@@ -1,4 +1,4 @@
-<<TOC(3)>>
+
 
 == Setting up a new robot ==
 
