@@ -3,6 +3,8 @@
 In this example, we're writing a new controller for the PR2 Robot, that tracks a commanded position. Since the PR2 Robot provides the `JointEffortInterface`, we'll make our controller use that interface. This means that our controller will be usable for all robots that provide the `JointEffortInterface`, not just for the PR2 Robot.
 
 {{{
+namespace controller_ns{
+
 class PositionController : public Controller<JointEffortCommandInterface>
 {
 public:
@@ -33,5 +35,6 @@ private:
   JointEffortCommand joint_;
   static const double gain_ = 1.25;
   static const double setpoint_ = 3.00;
-}
+};
+PLUGINLIB_DECLARE_CLASS(package_name, PositionController, controller_ns::PositionController, controller_interface::ControllerBase)
 }}}
