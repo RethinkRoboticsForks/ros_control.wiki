@@ -18,21 +18,21 @@ public:
     }
 
     # get the joint object to use in the realtime loop
-    joint_ = hw->getJointCommandEffort(my_joint);
+    joint_ = hw->getJointHandle(my_joint);  // throws on failure
     return true;
   }
 
   void update(const ros::Time& time)
   {
-    double error = setpoint_ - joint_.getJointState().getPosition();
-    joint_cmd_.setCommand(error*gain_);
+    double error = setpoint_ - joint_.getPosition();
+    joint_.setCommand(error*gain_);
   }
 
   void starting(const ros::Time& time) { }
   void stopping(const ros::Time& time) { }
 
 private:
-  JointEffortCommand joint_;
+  JointHandle joint_;
   static const double gain_ = 1.25;
   static const double setpoint_ = 3.00;
 };
