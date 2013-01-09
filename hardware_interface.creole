@@ -1,5 +1,4 @@
 
-
 == Setting up a new robot ==
 
 This page walks you through the steps to set up a new robot to work with the controller manager. When you make your robot support one or more of the standard interfaces, you will be able to take advantage of a large library of controllers that work on the standard interfaces. 
@@ -13,6 +12,7 @@ Suppose we have a robot with 2 joints: A & B. Both joints are position controlle
 ```c++
 #include <hardware_interface/joint_command_interface.h>
 #include <hardware_interface/joint_state_interface.h>
+#include <hardware_interface/robot_hw.h>
 
 class MyRobot : public hardware_interface::RobotHW
 {
@@ -31,8 +31,8 @@ public:
   }
 
 private:
-  JointStateInterface jnt_state_interface;
-  PositionJointInterface jnt_pos_interface;
+  hardware_interface::JointStateInterface jnt_state_interface;
+  hardware_interface::PositionJointInterface jnt_pos_interface;
   double cmd[2];
   double pos[2];
   double vel[2];
