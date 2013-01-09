@@ -21,12 +21,12 @@ public:
    // connect and register the joint state interface
    jnt_state_interface.registerJoint("A", &pos[0], &vel[0], &eff[0]);
    jnt_state_interface.registerJoint("B", &pos[1], &vel[1], &eff[1]);
-   registerInteface(&jnt_state_interface);
+   registerInterface(&jnt_state_interface);
 
    // connect and register the joint position interface
    jnt_pos_interface.registerJoint(jnt_state_interface.getJointStateHandle("A"), &cmd[0]);
    jnt_pos_interface.registerJoint(jnt_state_interface.getJointStateHandle("B"), &cmd[1]);
-   registerInteface(&jnt_pos_interface);
+   registerInterface(&jnt_pos_interface);
   }
 
 private:
