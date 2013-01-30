@@ -8,10 +8,10 @@ In this example, we're writing a new controller for the PR2 Robot, that tracks a
 
 namespace controller_ns{
 
-class PositionController : public Controller<JointEffortCommandInterface>
+class PositionController : public Controller<EffortJointInterface>
 {
 public:
-  bool init(JointEffortCommandInterface* hw, ros::NodeHandle &n)
+  bool init(EffortJointInterface* hw, ros::NodeHandle &n)
   {
     # get joint name from the parameter server
     std::string my_joint;
