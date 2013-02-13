@@ -35,7 +35,7 @@ public:
   void stopping(const ros::Time& time) { }
 
 private:
-  JointHandle joint_;
+  hardware_interface::JointHandle joint_;
   static const double gain_ = 1.25;
   static const double setpoint_ = 3.00;
 };
