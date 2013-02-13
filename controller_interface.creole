@@ -13,14 +13,14 @@ class PositionController : public Controller<hardware_interface::EffortJointInte
 public:
   bool init(hardware_interface::EffortJointInterface* hw, ros::NodeHandle &n)
   {
-    # get joint name from the parameter server
+    // get joint name from the parameter server
     std::string my_joint;
     if (!n.param("joint", my_joint)){
       ROS_ERROR("Could not find joint name");
       return false;
     }
 
-    # get the joint object to use in the realtime loop
+    // get the joint object to use in the realtime loop
     joint_ = hw->getJointHandle(my_joint);  // throws on failure
     return true;
   }
