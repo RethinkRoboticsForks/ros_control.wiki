@@ -8,7 +8,7 @@ In this example, we're writing a new controller for the PR2 Robot, that tracks a
 
 namespace controller_ns{
 
-class PositionController : public Controller<hardware_interface::EffortJointInterface>
+class PositionController : public controller_interface::Controller<hardware_interface::EffortJointInterface>
 {
 public:
   bool init(hardware_interface::EffortJointInterface* hw, ros::NodeHandle &n)
