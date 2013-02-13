@@ -39,5 +39,6 @@ private:
   static const double gain_ = 1.25;
   static const double setpoint_ = 3.00;
 };
-PLUGINLIB_DECLARE_CLASS(package_name, PositionController, controller_ns::PositionController, controller_interface::ControllerBase)
+PLUGINLIB_DECLARE_CLASS(package_name, PositionController, controller_ns::PositionController, controller_interface::ControllerBase);
+}//namespace
 ```
