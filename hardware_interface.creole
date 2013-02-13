@@ -44,7 +44,7 @@ That's it! So how is this code actually controlling your robot? The functions ab
 main()
 {
   MyRobot robot;
-  ControllerManager cm(&robot);
+  controller_manager::ControllerManager cm(&robot);
 
   while (true)
   {
