@@ -92,7 +92,6 @@ public:
     // ...once the raw data has been wrapped, the rest is straightforward //////////////////////////////////////////////
 
     // Register transmissions to each interface
-    
     act_to_jnt_state.registerHandle(ActuatorToJointStateHandle("sim_trans",
                                                                &sim_trans,
                                                                a_state_data[0],
