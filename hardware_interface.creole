@@ -28,10 +28,10 @@ public:
    registerInterface(&jnt_state_interface);
 
    // connect and register the joint position interface
-   hardware_interface::JointHandle pos_handle_a(jnt_state_interface.getJointStateHandle("A"), &cmd[0]);
+   hardware_interface::JointHandle pos_handle_a(jnt_state_interface.getHandle("A"), &cmd[0]);
    jnt_pos_interface.registerJoint(pos_handle_a);
 
-   hardware_interface::JointHandle pos_handle_b(jnt_state_interface.getJointStateHandle("B"), &cmd[1]);
+   hardware_interface::JointHandle pos_handle_b(jnt_state_interface.getHandle("B"), &cmd[1]);
    jnt_pos_interface.registerJoint(pos_handle_b);
 
    registerInterface(&jnt_pos_interface);
