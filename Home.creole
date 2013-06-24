@@ -1,5 +1,5 @@
 == Stability ==
-This actively under development, and is not even completely written yet.
+Actively under development but targeted for initial release in ROS Hydro.
 
 Compatibility: We are developing this library against ROS Fuerte, Groovy, and Hydro.
 
