@@ -35,6 +35,29 @@ int main(int argc, char** argv)
   const bool rosparam_limits_ok = getJointLimits("foo_joint", nh, limits);
 }
 ```
+A joint limits specification in YAML format that can be loaded to the ROS parameter server looks like:
+```yaml
+joint_limits:
+  foo_joint:
+    has_position_limits: true
+    min_position: 0.0
+    max_position: 1.0
+    has_velocity_limits: true
+    max_velocity: 2.0
+    has_acceleration_limits: true
+    max_acceleration: 5.0
+    has_jerk_limits: true
+    max_jerk: 100.0
+    has_effort_limits: true
+    max_effort: 20.0
+  bar_joint:
+    has_position_limits: true
+    min_position: 0.0
+    max_position: 2.0
+    has_velocity_limits: true
+    max_velocity: 4.0
+    has_jerk_limits: false
+```
 
 # Setting up a joint limits interface
 The second example integrates joint limits enforcing into an existing robot hardware implementation.
