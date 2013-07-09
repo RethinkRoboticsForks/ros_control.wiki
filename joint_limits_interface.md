@@ -51,9 +51,7 @@ joint_limits:
     has_effort_limits: true
     max_effort: 20.0
   bar_joint:
-    has_position_limits: true
-    min_position: 0.0
-    max_position: 2.0
+    has_position_limits: false # Continuous joint
     has_velocity_limits: true
     max_velocity: 4.0
     has_jerk_limits: false
