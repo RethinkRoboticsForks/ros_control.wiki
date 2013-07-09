@@ -54,7 +54,6 @@ joint_limits:
     has_position_limits: false # Continuous joint
     has_velocity_limits: true
     max_velocity: 4.0
-    has_jerk_limits: false
 ```
 
 # Setting up a joint limits interface
