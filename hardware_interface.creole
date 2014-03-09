@@ -84,7 +84,7 @@ public:
     ...
 
     // register some robot specific interfaces
-    registerInteface(&cool_interface);
+    registerInterface(&cool_interface);
   }
 
   private:
